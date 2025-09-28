@@ -1,6 +1,9 @@
 import compression from "compression";
 import cors from "cors";
 import express from "express";
+import usersRouter from "./modules/users/users.router";
+import pollRouter from "./modules/polls/polls.router";
+import voteRouter from "./modules/votes/votes.router";
 
 const app = express();
 
@@ -15,6 +18,11 @@ app.use(
     credentials: true,
   })
 );
+
+// Connect Api
+app.use("/api/v1/users", usersRouter);
+app.use("/api/v1/polls", pollRouter);
+app.use("/api/v1/votes", voteRouter);
 
 // Default route for testing
 app.get("/", (_req, res) => {
